@@ -25,7 +25,7 @@ mkdir -p "$RAIZ/paquete_galias/usr/share/man/man1"
 install -D -m 0755 "$RAIZ/galias.sh" "$RAIZ/paquete_galias/usr/bin/galias"
 install -D -m 0644 "$RAIZ/assets/galias.desktop" "$RAIZ/paquete_galias/usr/share/applications/galias.desktop"
 install -D -m 0644 "$RAIZ/assets/galias.svg" "$RAIZ/paquete_galias/usr/share/icons/hicolor/scalable/apps/galias.svg"
-install -D -m 0644 "$RAIZ/assets/galias.appdata.xml" "$RAIZ/paquete_galias/usr/share/metainfo/galias.appdata.xml"
+install -D -m 0644 "$RAIZ/assets/galias.appdata.xml" "$RAIZ/paquete_galias/usr/share/metainfo/com.elabuelazotech.galias.appdata.xml"
 install -D -m 0644 "$RAIZ/debian/copyright" "$RAIZ/paquete_galias/usr/share/doc/galias/copyright"
 if ! grep -qx "Version: ${VERSION}" "$RAIZ/paquete_galias/DEBIAN/control"; then
     printf 'Error: la versión de debian/changelog y DEBIAN/control no coincide.\n' >&2
