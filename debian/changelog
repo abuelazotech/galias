@@ -1,3 +1,12 @@
+galias (1.0-4) stable; urgency=medium
+
+  * Mantiene las ventanas de Galias siempre en primer plano mientras se usa.
+  * Coloca la ventana de "Pegar el comando" visible (arriba a la derecha)
+    para poder copiar desde el navegador y pegar sin perderla de vista.
+  * Añade wmctrl como dependencia para gestionar la ventana.
+
+ -- Angelino Santana (El Abuelazo Tech) <santana.angelino@gmail.com>  Sun, 20 Dec 2026 00:00:00 +0000
+
 galias (1.0-3) stable; urgency=medium
 
   * Corrige el aviso de shellcheck detectado por la integración

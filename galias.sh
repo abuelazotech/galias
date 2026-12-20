@@ -17,6 +17,61 @@ fi
 
 DISPONIBLE_WEB=1
 
+# Mantiene las ventanas de Zenity siempre al frente mientras Galias esté en uso.
+zenity() {
+    if ! command -v wmctrl >/dev/null 2>&1; then
+        command zenity "$@"
+        return $?
+    fi
+    command zenity "$@" &
+    local pid=$!
+    (
+        local win=""
+        local forzar_encima=1
+        local posicion=""
+
+        # La ventana para pegar el comando debe quedar visible junto al navegador,
+        # colocada arriba a la derecha para poder copiar y pegar con comodidad.
+        if [[ " $* " == *"Pega el comando"* ]]; then
+            forzar_encima=1
+            posicion="top-right"
+        fi
+
+        for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+            kill -0 "$pid" 2>/dev/null || exit 0
+            sleep 0.15
+            win=$(wmctrl -lp 2>/dev/null | awk -v p="$pid" '$3==p {print $1; exit}')
+            if [[ -n "$win" ]]; then
+                if (( forzar_encima == 1 )); then
+                    wmctrl -i -r "$win" -b add,above 2>/dev/null
+                fi
+                if [[ "$posicion" == "top-right" ]]; then
+                    local wa wax way waw _wah x y
+                    wa=$(wmctrl -d 2>/dev/null | awk 'NR==1 {for(i=1;i<=NF;i++) if($i=="WA:") {split($(i+1),a,","); split($(i+2),b,"x"); print a[1],a[2],b[1],b[2]}}')
+                    if [[ -n "$wa" ]]; then
+                        read -r wax way waw _wah <<< "$wa"
+                        # Un poco más abajo y ligeramente a la izquierda para que quede visible
+                        # junto al navegador sin tapar la zona central de búsqueda.
+                        x=$((wax + waw - 760))
+                        y=$((way + 160))
+                        (( x < wax )) && x=$((wax + 20))
+                        wmctrl -i -r "$win" -e 0,"$x","$y",-1,-1 2>/dev/null
+                    fi
+                    # La traemos al frente y le damos foco para que se note y puedas pegar de inmediato.
+                    wmctrl -i -a "$win" 2>/dev/null
+                fi
+                exit 0
+            fi
+        done
+    ) >/dev/null 2>&1 &
+    local watcher=$!
+    wait "$pid"
+    local rc=$?
+    kill "$watcher" 2>/dev/null || true
+    wait "$watcher" 2>/dev/null || true
+    return $rc
+}
+
 validar_alias() {
     local valor="${1:-}"
     [[ -n "$valor" && "$valor" =~ ^[A-Za-z_][A-Za-z0-9_-]*$ ]]
@@ -264,7 +319,7 @@ mostrar_diccionario() {
 modo_cli() {
     case "${1:-}" in
         --version)
-            printf 'Galias 1.0-3\n'
+            printf 'Galias 1.0-4\n'
             ;;
         --ayuda|--help)
             printf 'Uso: ./galias.sh [opción]\n\n'

@@ -21,10 +21,10 @@ Genera el paquete con el script incluido e instálalo con apt:
 
 ```bash
 ./build.sh
-sudo apt install ./dist/galias_1.0-3_all.deb
+sudo apt install ./dist/galias_1.0-4_all.deb
 ```
 
-El paquete declara `zenity` y `xdg-utils` como dependencias.
+El paquete declara `zenity`, `xdg-utils` y `wmctrl` como dependencias.
 
 ## Uso desde la fuente
 
@@ -67,7 +67,7 @@ sudo apt install zenity
 `xdg-open` forma parte de `xdg-utils`. Instálala si no está disponible:
 
 ```bash
-sudo apt install xdg-utils
+sudo apt install xdg-utils wmctrl
 ```
 
 ### El icono no aparece

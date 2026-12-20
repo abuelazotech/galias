@@ -1,9 +1,9 @@
 Package: galias
-Version: 1.0-3
+Version: 1.0-4
 Section: utils
 Priority: optional
 Architecture: all
-Depends: zenity, xdg-utils
+Depends: zenity, xdg-utils, wmctrl
 Maintainer: Angelino Santana (El Abuelazo Tech) <santana.angelino@gmail.com>
 Installed-Size: 64
 Description: Gestor visual de alias para terminal

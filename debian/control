@@ -9,7 +9,7 @@ Standards-Version: 4.6.2
 
 Package: galias
 Architecture: all
-Depends: ${misc:Depends}, zenity, xdg-utils
+Depends: ${misc:Depends}, zenity, xdg-utils, wmctrl
 Description: Gestor visual de alias para terminal
  Herramienta con interfaz gráfica para crear y administrar alias
  de comandos en Bash y Zsh. Incluye diccionario, respaldos,

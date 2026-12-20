@@ -82,7 +82,7 @@ verificar_codigo 'sugerencias inválidas devuelven 1' 1 "$codigo"
 
 salida="$("$SCRIPT" --version 2>/dev/null)"
 codigo=$?
-verificar_texto 'la versión es correcta' 'Galias 1.0-3' "$salida"
+verificar_texto 'la versión es correcta' 'Galias 1.0-4' "$salida"
 verificar_codigo '--version devuelve 0' 0 "$codigo"
 
 salida="$("$SCRIPT" --ayuda 2>/dev/null)"
